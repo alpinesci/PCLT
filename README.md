@@ -2,7 +2,7 @@
 
 Analysis code for:
 
-> Royall L, Su Y, Baechle JJ, Stankovic A. **Population level mapping of routine blood physiology resolves developmental, reproductive and ageing transitions.** Submitted to *Nature Aging* (Analysis), 2026.
+> Royall L, Su Y, Baechle JJ, Stankovic A. **Population level mapping of routine blood physiology resolves developmental, reproductive and ageing transitions.**
 
 An earlier version of this work is available as a bioRxiv preprint under the title "The Principal Component Life Trajectory (PCLT): Mapping Sex-Specific Physiological Change Across the Human Lifespan". This repository contains the current code; it supersedes all earlier code.
 
