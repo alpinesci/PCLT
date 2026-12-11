@@ -4,7 +4,7 @@ Analysis code for:
 
 > Royall L, Su Y, Baechle JJ, Stankovic A. **Population level mapping of routine blood physiology resolves developmental, reproductive and ageing transitions.** Submitted to *Nature Aging* (Analysis), 2026.
 
-An earlier version of this work is available as a bioRxiv preprint under the title "The Principal Component Life Trajectory (PCLT): Mapping Sex-Specific Physiological Change Across the Human Lifespan". This repository contains the code for the journal version; it supersedes all earlier code.
+An earlier version of this work is available as a bioRxiv preprint under the title "The Principal Component Life Trajectory (PCLT): Mapping Sex-Specific Physiological Change Across the Human Lifespan". This repository contains the current code; it supersedes all earlier code.
 
 Archived release: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
@@ -83,7 +83,7 @@ The NHANES files used by each module are listed in the header of that module and
 
 ### Figure font
 
-All figure text uses one font, set by the environment variable `PCLT_FONT` (default Arial). If Arial is not installed, Liberation Sans is used. **The figures in this repository were rendered in Liberation Sans, because Arial was not available on the analysis machine. The figures submitted with the article were set in Arial.** The two fonts have identical metrics, so text size, positions and layout are the same.
+All figure text uses one font, set by the environment variable `PCLT_FONT` (default Arial). If Arial is not installed, Liberation Sans is used.
 
 ## Running the analysis
 
@@ -106,7 +106,7 @@ Options (environment variables):
 
 ### Reproducing figures and tables without the raw data
 
-The committed result objects are sufficient to redraw every figure and table and to run the validation suite, with no survey data and no participant level derived files (tested on a clean copy: identical figures, tables and 176/176):
+The committed result objects are sufficient to redraw every figure and table and to run the validation suite, with no survey data and no participant level derived files:
 
 ```r
 Sys.setenv(PCLT_ROOT = getwd())
@@ -177,7 +177,7 @@ The code is released under the MIT licence (see `LICENSE`), copyright 2026 Alpin
 
 Please cite the article and the archived code release:
 
-* Royall L, Su Y, Baechle JJ, Stankovic A. Population level mapping of routine blood physiology resolves developmental, reproductive and ageing transitions. *Nature Aging* (submitted), 2026.
+* Royall L, Su Y, Baechle JJ, Stankovic A. Population level mapping of routine blood physiology resolves developmental, reproductive and ageing transitions.
 * Royall L, Su Y, Baechle JJ, Stankovic A. PCLT analysis code, version 1.0.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.XXXXXXX
 
 Citation metadata are in `CITATION.cff` (GitHub shows them under "Cite this repository").
