@@ -6,7 +6,7 @@ Analysis code for:
 
 An earlier version of this work is available as a bioRxiv preprint under the title "The Principal Component Life Trajectory (PCLT): Mapping Sex-Specific Physiological Change Across the Human Lifespan". This repository contains the current code; it supersedes all earlier code.
 
-Archived release: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+Archived release: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25087231.svg)](https://doi.org/10.5281/zenodo.25087231)
 
 ## Overview
 
@@ -178,7 +178,7 @@ The code is released under the MIT licence (see `LICENSE`), copyright 2026 Alpin
 Please cite the article and the archived code release:
 
 * Royall L, Su Y, Baechle JJ, Stankovic A. Population level mapping of routine blood physiology resolves developmental, reproductive and ageing transitions.
-* Royall L, Su Y, Baechle JJ, Stankovic A. PCLT analysis code, version 1.0.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.XXXXXXX
+* Royall L, Su Y, Baechle JJ, Stankovic A. PCLT analysis code, version 1.0.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.25087231
 
 Citation metadata are in `CITATION.cff` (GitHub shows them under "Cite this repository").
 
