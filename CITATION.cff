@@ -3,7 +3,8 @@ message: "If you use this code, please cite the article and the archived softwar
 title: "PCLT: analysis code for 'Population level mapping of routine blood physiology resolves developmental, reproductive and ageing transitions'"
 type: software
 version: 1.0.0
-date-released: "2026-12-10"
+doi: 10.5281/zenodo.25087233
+date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/alpinesci/PCLT"
 abstract: "Analysis code for the Principal Component Life Trajectory (PCLT): population level mapping of routine blood physiology across ages 12 to 79 in NHANES 1999 to 2018, with reproduction in KNHANES 1998 to 2020."
