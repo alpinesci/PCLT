@@ -1,0 +1,87 @@
+"var","label","cycles","nA_cyc","nB_cyc","detection_discovery_pct","detection_replication_pct"
+"LBXACR","Acrylamide (pmoL/G Hb)","03,05,13,15",2,2,99.9,99.4
+"LBXBCD","Cadmium (ug/L)","99,01,03,05,07,09,11,13,15,17",5,5,71,70.7
+"LBXBGM","Mercury, methyl (ug/L)","11,13,15,17",2,2,79.5,64
+"LBXBMN","Blood manganese (ug/L)","11,13,15,17",2,2,100,100
+"LBXBPB","Lead (ug/dL)","99,01,03,05,07,09,11,13,15,17",5,5,99.3,99.9
+"LBXBSE","Blood selenium (ug/L)","11,13,15,17",2,2,100,100
+"LBXGLY","Glycideamide (pmoL/G Hb)","03,05,13,15",2,2,98.3,98.8
+"LBXPFDE","Perfluorodecanoic acid","03,05,07,09,11,13,15,17",4,4,61.2,84.7
+"LBXPFHS","Perfluorohexane sulfonic acid","03,05,07,09,11,13,15,17",4,4,98.5,98.4
+"LBXPFNA","Perfluorononanoic acid","03,05,07,09,11,13,15,17",4,4,98.9,97.7
+"LBXPFOA","Perfluorooctanoic acid","03,05,07,09,11",3,2,99.7,99.7
+"LBXPFOS","Perfluorooctane sulfonic acid","03,05,07,09,11",3,2,99.8,99.8
+"LBXTHG","Mercury, total (ug/L)","99,01,03,05,07,09,11,13,15,17",5,5,82.3,75.1
+"LBXVCF","Blood Chloroform (pg/ml)","99,01,03,07,09,11,13,15,17",5,4,77.8,67.4
+"LBXVTO","Blood Toluene (ng/ml)","99,01,03,07,09,13,15",4,3,95.4,92.7
+"LBXVXY","Blood m-/p-Xylene (ng/ml)","99,01,03,07,09,11,13,15,17",5,4,80,73.8
+"URX14D","2,5-dichlorophenol (ug/L) result","03,05,07,09,11,13,15,17",4,4,97.9,98.3
+"URX24D","2,4-D (ug/L)","99,01,03,07,09,11,13,15,17",5,4,64.2,63.8
+"URX2MH","2-Methylhippuric acid (ng/mL)","11,13,15,17",2,2,92.7,89.2
+"URX34M","3-Methipurc acd & 4-Methipurc acd(ng/mL)","11,13,15,17",2,2,99.7,99.2
+"URXAAM","N-Ace-S-(2-carbamoylethyl)-L-Cys(ng/mL)","11,13,15,17",2,2,99.9,99.9
+"URXAMC","N-Ace-S-(N-methlcarbamoyl)-L-Cys(ng/mL)","11,13,15,17",2,2,99.6,99.5
+"URXATC","2-Amnothiazolne-4-carbxylic acid(ng/mL)","11,13,15,17",2,2,96.9,91.9
+"URXBMA","N-Acetyl-S-(benzyl)-L-Cysteine(ng/mL)","11,13,15,17",2,2,99.5,99.3
+"URXBP3","Urinary Benzophenone-3 (ng/mL)","03,05,07,09,11,13,15,17",4,4,96.6,97.6
+"URXBPH","Urinary Bisphenol A (ng/mL)","03,05,07,09,11,13,15,17",4,4,92.9,91.6
+"URXBPM","N-Acetyl-S-(n-propyl)-L-Cysteine(ng/mL)","11,13,15,17",2,2,75.5,72.1
+"URXCEM","N-Acetyl-S- (2-Carbxyethyl)-L-Cys(ng/mL)","11,13,15,17",2,2,99.4,98.7
+"URXCNP","Mono(carboxynonyl) phthalate (ng/mL)","05,07,09,11,13,15,17",3,4,95.9,96.3
+"URXCOP","Mono(carboxyoctyl) phthalate(ng/mL)","05,07,09,11,13,15,17",3,4,98.6,98.9
+"URXCPM","3,5,6-trichloropyridinol (ug/L)","99,01,07,09,13,15,17",3,4,96.6,89.6
+"URXCYM","N-Acetyl-S-(2-cyanoethyl)-L-Cyst(ng/mL)","11,13,15,17",2,2,84.3,84.9
+"URXDCB","2,4-dichlorophenol (ug/L) result","03,05,07,09,11,13,15,17",4,4,88.7,91
+"URXDEA","DEET acid (ug/L)","07,09,11,13,15,17",3,3,84.2,88.8
+"URXDHB","N-Ace-S- (3,4-Dihidxybutl)-L-Cys(ng/mL)","11,13,15,17",2,2,100,100
+"URXECP","Mono-2-ethyl-5-carboxypentyl phthalate","03,05,07,09,11,13,15,17",4,4,99.9,99.9
+"URXHP2","N-Ace-S-(2-hydroxypropyl)-L-Cys(ng/mL)","11,13,15,17",2,2,95,94.1
+"URXHPM","N-Ace-S-(3-Hydroxypropyl)-L-Cys(ng/mL)","11,13,15,17",2,2,99.9,99.7
+"URXMAD","Mandelic acid(ng/mL)","11,13,15,17",2,2,98.9,98.2
+"URXMB3","N-A-S-(4-hydrxy-2butn-l-yl)-L-Cys(ng/mL)","11,13,15,17",2,2,95.6,97.7
+"URXMBP","Mono-n-butyl phthalate (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,98.2,99.2
+"URXMC1","Mono-(3-carboxypropyl) phthalate","01,03,05,07,09,11,13,15,17",4,5,93.7,91.7
+"URXMEP","Mono-ethyl phthalate (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,99.9,99.8
+"URXMHH","Mono-(2-ethyl-5-hydroxyhexyl) phthalate","01,03,05,07,09,11,13,15,17",4,5,99.6,99.5
+"URXMHP","Mono-(2-ethyl)-hexyl phthalate (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,68.7,66.2
+"URXMIB","Mono-isobutyl pthalate","01,03,05,07,09,11,13,15,17",4,5,98.3,98.2
+"URXMNM","Mono-n-methyl phthalate","01,03,05,07,09,11",3,3,53.4,52.3
+"URXMOH","Mono-(2-ethyl-5-oxohexyl) phthalate","01,03,05,07,09,11,13,15,17",4,5,99.1,99.3
+"URXMPB","Methyl paraben (ng/ml)","05,07,09,11,13,15,17",3,4,98.8,99.1
+"URXMZP","Mono-benzyl phthalate (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,98.5,98
+"URXNAL","NNAL , urine (ng/mL)","07,09,11,13",2,2,64.2,59.4
+"URXNO3","Urinary nitrate (ng/mL)","05,07,09,11,13,15,17",3,4,99.9,99.8
+"URXOP1","Dimethylphosphate (ug/L)","99,01,03,05,07,11,15,17",5,3,72,67.2
+"URXOP2","Diethylphosphate (ug/L)","99,01,03,05,07,11,15,17",5,3,71.3,65.5
+"URXOP3","Dimethylthiophosphate (ug/L)","99,01,03,05,07,11,15,17",5,3,85.5,82.2
+"URXOPM","3-phenoxybenzoic acid (ug/L)","99,01,07,09,11,13,15,17",4,4,83.5,84.2
+"URXP01","1-napthol","01,03,05,07,09,11,13,15,17",4,5,99.8,99.5
+"URXP02","2-napthol","01,03,05,07,09,11,13,15",4,4,100,100
+"URXP03","3-fluorene (ng/L)","01,03,05,07,09,11,13,15,17",4,5,99.2,98.1
+"URXP04","2-fluorene (ng/L)","01,03,05,07,09,11,13,15,17",4,5,100,100
+"URXP05","3-phenanthrene (ng/L)","01,03,05,07,09,11",3,3,98.8,99.1
+"URXP06","1-phenanthrene (ng/L)","01,03,05,07,09,11,13,15,17",4,5,99.8,99.4
+"URXP07","2-phenanthrene (ng/L)","01,03,05,07,09,11",3,3,98.6,99.2
+"URXP10","1-pyrene (ng/L)","01,03,05,07,09,11,13,15,17",4,5,90.9,83.5
+"URXP17","9-fluorene (ng/L)","03,05,07,09,11",3,2,100,100
+"URXPAR","Paranitrophenol (ug/L)","99,01,07,09,11,13,15,17",4,4,81.3,81.9
+"URXPHG","Phenylglyoxylic acid(ng/mL)","11,13,15,17",2,2,99.2,99.5
+"URXPMM","N-A-S-(3-hydrxprpl-1-metl)-L-Cys(ng/mL)","11,13,15,17",2,2,100,100
+"URXPPB","Propyl paraben (ng/ml)","05,07,09,11,13,15,17",3,4,95.8,95.2
+"URXSCN","Urinary thiocyanate (ng/mL)","05,07,09,11,13,15,17",3,4,99.9,99.9
+"URXTRS","Urinary Triclosan (ng/mL)","05,07,09,11,13,15,17",3,4,72.5,68.7
+"URXUAB","Urinary Arsenobetaine (<b5>g/L)","03,05,07,09,11,13,15,17",4,4,51.4,52.5
+"URXUAS","Urinary total Arsenic (<b5>g/L)","03,05,07,09,11,13,15,17",4,4,98.7,99.7
+"URXUBA","Barium, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,97.7,99.5
+"URXUCD","Cadmium, urine (ng/mL)","03,05,07,09,11,13,15,17",4,4,82.9,84.9
+"URXUCO","Cobalt, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,98.9,99.7
+"URXUCS","Cesium, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,100,100
+"URXUHG","Mercury, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,70.8,65.8
+"URXUMO","Molybdenum, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,100,100
+"URXUP8","Perchlorate, urine (ng/mL)","03,05,07,09,11,13,15,17",4,4,100,100
+"URXUPB","Lead, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,94.9,98.2
+"URXUSB","Antimony, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,72.4,80
+"URXUSN","Tin, urine (ug/L)","11,13,15,17",2,2,91.2,92.3
+"URXUTL","Thallium, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,99.5,99.6
+"URXUTU","Tungsten, urine (ng/mL)","99,01,03,05,07,09,11,13,15,17",5,5,88,89.2
+"URXUUR","Uranium, urine (ng/mL)","01,03,05,07,09,11,13,15",4,4,79.7,89.4

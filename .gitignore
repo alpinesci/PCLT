@@ -1,0 +1,35 @@
+# Raw data: obtain from the original providers (see README, Data access); never committed.
+# Covers data/nhanes, data/mortality, data/dnam, data/knhanes, data/bioage, data/cdcanthro.
+data/*
+!data/README.md
+*.xpt
+*.XPT
+*.sas7bdat
+*.sav
+*_MORT_2019_PUBLIC.dat
+
+# Participant level derived data and bootstrap progress files; never committed
+output/derived/
+output/results/chunks*/
+
+# Committed: output/results (aggregated result objects), output/figures, output/tables, validation/
+
+# R and RStudio
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+renv/library/
+renv/staging/
+renv/local/
+
+# Credentials
+.env
+*.pem
+.netrc
+.git-credentials
+
+# System files
+.DS_Store
+Thumbs.db
+__MACOSX/

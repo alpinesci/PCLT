@@ -1,0 +1,133 @@
+# =============================================================================
+# 98_validate.R
+# Compares headline results with the values reported in the paper. Tolerance,
+# fixed before comparison: point estimates must agree to the reported number of
+# decimals (absolute difference at most half a unit of the last reported decimal);
+# bootstrap interval limits within 0.01, or half a unit of the reported decimal if
+# that is coarser; counts exactly.
+# Writes output/validation.csv and stops (unless PCLT_STRICT=0) on any failure.
+# =============================================================================
+source(file.path(Sys.getenv("PCLT_ROOT", getwd()), "R", "00_setup.R"))
+rows <- list()
+chk <- function(what, got, expected, type = c("estimate", "interval", "count"), dec = 2) {   # dec: reported decimals
+  type <- match.arg(type)
+  tol <- switch(type, estimate = 0.5 * 10^(-dec) + 1e-9, interval = max(0.01, 0.5 * 10^(-dec)) + 1e-9, count = 0)
+  rows[[length(rows) + 1]] <<- data.frame(check = what, type = type, expected = expected, got = got, tolerance = tol, pass = abs(got - expected) <= tol)
+}
+E1 <- load_res("e1"); chk("PC1 variance (%)", 100 * E1$ve[1], 42.4, dec = 1); chk("PC2 variance (%)", 100 * E1$ve[2], 24.7, dec = 1)
+for (i in 1:3) chk(paste("Boundary", i), E1$b3[i], c(17.7, 44.3, 54.6)[i], dec = 1)
+chk("Correlation displacement and dysregulation", E1$cor_disp_dys, 0.32); chk("Trajectory n", E1$n, 59866, "count")
+B <- load_res("boundaries"); chk("Three boundaries selected, participant bootstrap (%)", 100 * mean(B$participant[, "kbest"] == 3, na.rm = TRUE), 88.9, dec = 1)
+chk("Three boundaries selected, design bootstrap (%)", 100 * mean(B$design[, "kbest"] == 3, na.rm = TRUE), 92.4, dec = 1)
+bq <- apply(B$participant[, grep("^b3", colnames(B$participant))], 2, quantile, c(.025, .975), na.rm = TRUE)
+for (i in 1:3) { chk(paste("Boundary", i, "lower limit"), bq[1, i], c(16.5, 42.5, 53.9)[i], "interval", dec = 1); chk(paste("Boundary", i, "upper limit"), bq[2, i], c(18.3, 45.8, 57.0)[i], "interval", dec = 1) }
+R <- load_res("rates"); exp_med <- c(7.89, 4.59, 3.64, 3.36, 1.06, 0.81); exp_lo <- c(7.35, 3.00, 2.85, 2.61, 0.71, 0.58); exp_hi <- c(9.86, 5.03, 4.18, 3.94, 1.30, 1.00)
+for (i in 1:6) { chk(paste("Median ratio", i), R$median_ratios$est[i], exp_med[i]); chk(paste("Median ratio", i, "lower"), R$median_ratios$lo[i], exp_lo[i], "interval"); chk(paste("Median ratio", i, "upper"), R$median_ratios$hi[i], exp_hi[i], "interval") }
+for (i in 1:6) chk(paste("Root mean square ratio", i), R$rms_ratios$est[i], c(7.11, 3.13, 2.48, 3.24, 0.72, 1.00)[i])
+M <- load_res("mortality"); j <- M$main[M$main$analysis == "Primary", ]
+chk("Mortality n", M$n, 48532, "count"); chk("Deaths", M$deaths, 5254, "count")
+chk("Displacement alone", j$est[j$model == "alone" & j$term == "disp"], 1.33); chk("Dysregulation alone", j$est[j$model == "alone" & j$term == "dys"], 1.40)
+chk("Displacement joint", j$est[j$model == "joint" & j$term == "disp"], 1.18); chk("Dysregulation joint", j$est[j$model == "joint" & j$term == "dys"], 1.33)
+AX <- load_res("axis_checks"); for (i in 1:4) chk(paste("Folate and vitamin D check", i), AX$check_a$est[i], c(1.18, 1.08, 1.09, 1.20)[i])
+CB <- load_res("clocks_blood"); chk("PhenoAge r displacement", CB$pheno_primary$place$r_disp, 0.65); chk("PhenoAge r displacement without its markers", CB$pheno_primary$place$r_disp32, 0.46)
+m <- CB$pheno_primary$models; chk("Displacement without PhenoAge markers, beyond PhenoAge and dysregulation", m$est[m$term == "disp32" & grepl("^all three", m$model)], 1.06)
+CD <- load_res("clocks_dnam"); chk("Dysregulation beyond GrimAge2", CD$followup$reference$est, 1.31); chk("Interaction p", CD$followup$interaction$p, 0.19)
+SC <- load_res("screen")$summary; chk("Relevant replicated associations, all exposures in the FDR families", sum(SC$repl & SC$label == "Relevant" & SC$family == "screen"), 43, "count")
+chk("Relevant replicated associations reported (cotinine 3 ng/mL sensitivity threshold excluded)", sum(SC$repl & SC$label == "Relevant" & SC$family == "screen" & SC$exposure != "t1_cot_active3"), 41, "count")
+h <- SC[SC$exposure == "t1_heavy_drink" & SC$outcome == "dys", ]; chk("Heavy drinking and dysregulation", h$est_pooled, 0.24)
+
+# ---- exposure follow up and further checks ----
+FU <- load_res("screen_followup"); hd <- FU$followup[["t1_heavy_drink dys"]]$loo
+chk("Heavy drinking, dysregulation (follow up baseline)", hd$est[hd$version == "full"], 0.236, dec = 3)
+chk("Heavy drinking without alcohol sensitive markers", hd$est[hd$version == "cl_alc"], 0.117, dec = 3)
+nonrob <- sum(sapply(FU$followup, function(o) { L <- o$loo; b <- L$est[L$version == "full"]; l <- L[grepl("^loo_", L$version), ]; !all(sign(l$est) == sign(b) & abs(l$est / l$se) > 1.96) }))
+chk("Associations not robust to leaving one biomarker out (smoking and cotinine with displacement)", nonrob, 3, "count")
+ls <- FU$followup[["t1_sleep_long disp"]]$loo; r <- ls[ls$version == "cl_red", ]
+chk("Long sleep with displacement carried by the red cell cluster (1 = interval includes 0)", as.numeric(r$est - 1.96 * r$se <= 0), 1, "count")
+S <- FU$scale[FU$scale$scale == "within stage", ]; S <- S[!duplicated(S[, c("exposure", "outcome")]), ]
+pos <- sapply(seq_len(nrow(S)), function(i) { o <- FU$followup[[paste(S$exposure[i], S$outcome[i])]]; o$loo$est[o$loo$version == "full"] > 0 })
+chk("Sensitivity check, not reported: associations meeting the scale rule with the cotinine 3 ng/mL threshold included", sum(pos & ((S$SC_SD > 0 & S$SC_SD_lo > 0) | (S$LA_SD > 0 & S$LA_SD_lo > 0)), na.rm = TRUE), 15, "count")
+chk("Scale check: meeting the rule, reported (cotinine 3 ng/mL threshold excluded)", sum(pos & S$exposure != "t1_cot_active3" & ((S$SC_SD > 0 & S$SC_SD_lo > 0) | (S$LA_SD > 0 & S$LA_SD_lo > 0)), na.rm = TRUE), 13, "count")
+OB <- load_res("obesity_youth")
+for (i in 1:4) chk(paste("Obesity and displacement,", c("Early Adolescence", "Sexual Divergence", "Sexual Convergence", "Late Adulthood")[i]), OB$stage$est[i], c(0.21, 0.27, 0.28, 0.28)[i])
+chk("Obesity, Early Adolescence, girls", OB$early_adolescence$est[OB$early_adolescence$group == "Female"], 0.25)
+chk("Obesity, Early Adolescence, boys", OB$early_adolescence$est[OB$early_adolescence$group == "Male"], 0.18)
+chk("Obesity, stage interaction p", OB$p_interaction, 0.10)
+chk("Youth obesity agreement with NHANES category", OB$agreement[["share"]], 0.9997, dec = 4)
+MN <- load_res("menopause")
+chk("Young adult sex gap, NHANES (30 to 40)", MN$gap, 9.00)
+chk("NHANES natural menopause shift (% of sex gap)", 100 * MN$e2c$est[MN$e2c$outcome == "pc1" & MN$e2c$term == "stnatural"] / MN$gap, 29.0, dec = 1)
+chk("NHANES hysterectomy shift (% of sex gap)", 100 * MN$e2c$est[MN$e2c$outcome == "pc1" & MN$e2c$term == "sthysterectomy"] / MN$gap, 24.6, dec = 1)
+chk("Drift 40 to 50, menstruating females", MN$e2a$females$change_40_50[1], 1.61); chk("Drift 40 to 50, males", MN$e2a$males$change_40_50[1], 0.41)
+hb <- MN$e2b[MN$e2b$term == "grpcurrent", ]; for (i in 1:3) chk(paste("Hormone therapy, current versus never,", hb$source[i]), hb$est[i], c(-1.01, -0.87, -1.19)[i])
+cc <- MN$e2c; chk("Natural menopause and dysregulation", cc$est[cc$outcome == "dys" & cc$term == "stnatural"], -0.056, dec = 3)
+chk("Natural menopause and sex axis position", cc$est[cc$outcome == "pc1" & cc$term == "stnatural"], 2.61)
+chk("Years since menopause, per 5 years", MN$e2d$est$est, 0.12); chk("Years since menopause, Wald p", MN$e2d$wald_p, 0.19)
+CH <- load_res("chronic")$results
+chk("Chronic disease free, Age Gap 65 to 79, females (years)", CH$free$est[["Female plane 65-79"]], -7.2, dec = 1)
+chk("Chronic disease free, Age Gap 65 to 79, males (years)", CH$free$est[["Male plane 65-79"]], -9.1, dec = 1)
+chk("Chronic disease free, displacement 65 to 79, females (SD)", CH$free$est[["Female disp 65-79"]], -0.22)
+chk("Chronic disease free, displacement 65 to 79, males (SD)", CH$free$est[["Male disp 65-79"]], -0.24)
+chk("Test 1, menstruating minus postmenopausal displacement, 45 to 54", CH$menstruating$est[["Female disp 45-54"]] - CH$natural$est[["Female disp 45-54"]], 0.03)
+chk("Test 2, females minus males displacement, full definition, average", mean(c(CH$full_4564$est[["Female disp 45-54"]] - CH$full_4564$est[["Male disp 45-54"]],
+    CH$full_4564$est[["Female disp 55-64"]] - CH$full_4564$est[["Male disp 55-64"]])), -0.01)
+KC <- load_res("knhanes_compare"); chk("KNHANES participants", KC$n, 70599, "count"); chk("KNHANES Procrustes r", KC$primary$r, 0.984, dec = 3)
+for (i in 1:3) { chk(paste("NHANES shared panel boundary", i), KC$primary$boundaries_nhanes$bic_fit[i], c(17.7, 43.8, 54.0)[i], dec = 1); chk(paste("KNHANES boundary", i), KC$primary$boundaries_knhanes$bic_fit[i], c(19.0, 42.6, 56.2)[i], dec = 1) }
+M12 <- KC$nhanes12_menopause; chk("NHANES 12 biomarkers, young adult sex gap", M12$gap, 5.94); chk("NHANES 12 biomarkers, menopause sample", M12$n, 7464, "count")
+chk("NHANES 12 biomarkers, natural menopause shift (% of sex gap)", M12$shift$est[1], 25.5, dec = 1); chk("NHANES 12 biomarkers, hysterectomy shift (% of sex gap)", M12$shift$est[2], 20.9, dec = 1)
+KM <- load_res("knhanes_meno"); chk("KNHANES menopause sample", KM$n, 11981, "count"); chk("KNHANES young adult sex gap", KM$gap, 6.13)
+chk("KNHANES natural menopause shift (% of sex gap)", KM$shift$est[1], 18.4, dec = 1); chk("KNHANES surgical menopause shift (% of sex gap)", KM$shift$est[2], 24.9, dec = 1)
+DF <- KM$nhanes_minus_knhanes; chk("NHANES minus KNHANES, natural menopause (percentage points)", DF$est[1], 7.1, dec = 1)
+chk("NHANES minus KNHANES, natural menopause, lower limit", DF$lo[1], -0.7, "interval", dec = 1); chk("NHANES minus KNHANES, natural menopause, upper limit", DF$hi[1], 14.9, "interval", dec = 1)
+chk("NHANES hysterectomy minus KNHANES surgical menopause", DF$est[2], -3.9, dec = 1)
+chk("Hysterectomy minus surgical, lower limit", DF$lo[2], -12.7, "interval", dec = 1); chk("Hysterectomy minus surgical, upper limit", DF$hi[2], 4.8, "interval", dec = 1)
+MC <- load_res("mortality_cboot"); for (i in 1:4) chk(paste("Harrell's C,", names(MC$point)[i]), MC$point[[i]], c(0.648, 0.679, 0.694, 0.699)[i], dec = 3)
+P54 <- load_res("panel54"); chk("54 panel cohort", P54$n, 11129, "count"); chk("54 panel PC1 variance (%)", 100 * P54$pv[1], 30.37); chk("54 panel PC2 variance (%)", 100 * P54$pv[2], 23.43)
+chk("54 panel young adult sex gap", P54$gap, 9.07); chk("54 panel, BIC selected breakpoints", P54$k0, 4, "count")
+for (i in 1:4) chk(paste("54 panel 4 breakpoint fit", i), P54$psi4[i], c(17.0, 43.2, 55.0, 68.0)[i], dec = 1)
+S13 <- load_res("screen2013"); for (y in c("y_age", "y_sex", "y_dys")) chk(paste("2013 to 2016 screen, replicated,", y), sum(S13$tables[[y]]$repl, na.rm = TRUE), c(y_age = 15, y_sex = 4, y_dys = 31)[[y]], "count")
+chk("2013 to 2016 screen, analytes in the fixed list", length(S13$list_check$exported), 88, "count")
+MC2 <- load_res("meno_clocks")$estimates; g <- function(cl, m) MC2$est[MC2$clock == cl & MC2$model == m & MC2$term == "statusnatural" & MC2$sample == "excluding current HT users"]
+chk("Blood PhenoAge acceleration, natural menopause (model 1)", g("PhenoAge", "M1"), -0.10); chk("KDM acceleration, natural menopause (model 1)", g("KDM", "M1"), 0.21)
+chk("KDM acceleration, natural menopause, plus sex axis position (model 2)", g("KDM", "M2"), 0.17); chk("KDM acceleration, natural menopause, plus displacement (model 3)", g("KDM", "M3"), 0.26)
+MDv <- load_res("meno_decomposition"); chk("Decomposition total, natural menopause (equals the E2 shift)", MDv$core$statusnatural$total, 2.61)
+chk("Groups 1 to 4 share, natural menopause, core panel (%)", MDv$core$statusnatural$groups1to4[["share"]], 48.5, dec = 1)
+chk("Red cells and iron share, natural menopause, core panel (%)", MDv$core$statusnatural$group$share[1], 26, dec = 0)
+chk("Groups 1 to 4 share, natural menopause, NHANES shared panel (%)", MDv$shared_nhanes$statusNatural$groups1to4[["share"]], 72.6, dec = 1)
+chk("Groups 1 to 4 share, natural menopause, KNHANES (%)", MDv$shared_knhanes$statusNatural$groups1to4[["share"]], 81.8, dec = 1)
+EC <- load_res("electrolyte_check"); chk("Secondary analysis: shift without electrolytes, natural menopause (% of its gap)", EC$shift$pct[EC$shift$term == "statusnatural"], 23.2, dec = 1)
+chk("Secondary analysis: groups 1 to 4 share without electrolytes, natural menopause (%)", EC$decomposition$natural$groups1to4[["share"]], 76.2, dec = 1)
+OP <- load_res("meno_offplane")$estimates; gO <- function(o, t) OP$est[grepl(o, OP$outcome) & OP$term == t]
+chk("Secondary analysis: off plane dysregulation, natural menopause (age and sex reference)", gO("age and sex reference", "statusnatural"), -0.05)
+chk("Secondary analysis: off plane dysregulation, natural menopause (menstruating reference)", gO("menstruating reference", "statusnatural"), 0.10)
+chk("Secondary analysis: off plane dysregulation, hysterectomy (menstruating reference)", gO("menstruating reference", "statushysterectomy"), 0.18)
+XCv <- load_res("mortality_crossclass")$contrasts; chk("Contrast A, on time but dysregulated (HR)", XCv[1, "est"], 1.70); chk("Contrast B, displaced but regulated (HR)", XCv[2, "est"], 1.41)
+chk("Contrast C, high on both (HR)", XCv[3, "est"], 3.17); chk("C versus A (HR)", XCv[4, "est"], 1.87); chk("C versus B (HR)", XCv[5, "est"], 2.24)
+MF <- load_res("mortality")$fifths; chk("Dysregulation, highest versus lowest fifth (HR)", MF$est[MF$term == "dysqQ5"], 2.83); chk("Displacement, highest versus lowest fifth (HR)", MF$est[MF$term == "dispqQ5"], 1.90)
+SD6 <- SC[SC$family == "screen" & SC$repl & SC$label == "Relevant" & SC$outcome %in% c("disp", "dys") & SC$exposure != "t1_cot_active3", ]; t6 <- table(SD6$exposure, SD6$outcome)
+chk("Exposures relevant to either component", nrow(t6), 26, "count"); chk("Exposures relevant to one component only", sum(rowSums(t6) == 1), 13, "count")
+chk("Exposures relevant to displacement only", sum(t6[, "disp"] == 1 & t6[, "dys"] == 0), 4, "count"); chk("Exposures relevant to dysregulation only", sum(t6[, "dys"] == 1 & t6[, "disp"] == 0), 9, "count")
+chk("Exposures relevant to both components", sum(rowSums(t6) == 2), 13, "count")
+UNv <- load_res("uniform_null"); chk("Secondary analysis: smallest sex and age cell (uniform subsample size per cell)", UNv$n_min, 172, "count")
+chk("Secondary analysis: uniform subsamples, three selected, weighted (%)", 100 * UNv$uniform_weighted$share3, 90.0, dec = 1)
+chk("Secondary analysis: uniform subsamples, three selected, unweighted (%)", 100 * UNv$uniform_unweighted$share3, 54.0, dec = 1)
+for (i in 1:3) chk(paste("Secondary analysis: uniform subsamples, weighted, median boundary", i), UNv$uniform_weighted$b3_summary[2, i], c(17.7, 44.2, 54.7)[i], dec = 1)
+chk("Secondary analysis: null permutations, three selected (%)", 100 * UNv$null$share3, 2.5, dec = 1)
+chk("Secondary analysis: null permutations, one breakpoint selected (%)", 100 * mean(UNv$null$kbest == 1), 93.5, dec = 1)
+chk("Secondary analysis: null permutations, straight line selected when included (%)", 100 * mean(UNv$null$kbest0 == 0), 93.0, dec = 1)
+chk("Secondary analysis: null distance, median lag 1 autocorrelation across ages", median(UNv$null$dist_ac1), 0.00)
+DAv <- load_res("displacement_age"); chk("Secondary analysis: ages with mean displacement beyond 0.1 SD, analysis set", sum(DAv$analysis$flag), 16, "count")
+chk("Secondary analysis: edge ages (12 to 14, 77 to 79) beyond 0.1 SD, analysis set", sum(DAv$analysis$flag & DAv$analysis$edge), 2, "count")
+chk("Secondary analysis: participants, females aged 19 (analysis set)", DAv$counts$analysis["19", "Female"], 849, "count")
+chk("Secondary analysis: participants, females aged 20 (analysis set)", DAv$counts$analysis["20", "Female"], 442, "count")
+FSv <- load_res("footprint_sex")$counts; chk("Secondary analysis: footprints remaining larger, pooled reproduction (of 15)", FSv[["pooled_passes"]], 13, "count")
+chk("Secondary analysis: footprints increasing with age, males (of 15)", FSv[["male_grows"]], 15, "count"); chk("Secondary analysis: footprints remaining larger, males (of 15)", FSv[["male_passes"]], 10, "count")
+chk("Secondary analysis: footprints increasing with age, females (of 15)", FSv[["female_grows"]], 14, "count"); chk("Secondary analysis: footprints remaining larger, females (of 15)", FSv[["female_passes"]], 6, "count")
+chk("Secondary analysis: footprints remaining larger, females adjusted for menopausal status (of 15)", FSv[["female_meno_passes"]], 7, "count")
+chk("Secondary analysis: stage pattern differs by sex, p below 0.05 (of 15)", FSv[["three_way_below_05"]], 2, "count"); chk("Secondary analysis: accumulation rule met (of 15)", FSv[["accumulation"]], 15, "count")
+# R and package versions, written after every package used by the pipeline is loaded
+suppressMessages(invisible(lapply(c("survey", "survival", "segmented", "vegan", "haven", "dplyr", "tidyr", "splines", "ggplot2", "patchwork", "ggrepel", "hexbin"), library, character.only = TRUE)))
+writeLines(capture.output(sessionInfo()), P("output", "session_info.txt"))
+V <- do.call(rbind, rows); write.csv(V, P("output", "validation.csv"), row.names = FALSE)
+msg(sum(V$pass), "of", nrow(V), "checks pass")
+invariant(all(V$pass), paste("validation:", paste(V$check[!V$pass], collapse = "; ")))

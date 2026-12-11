@@ -1,0 +1,177 @@
+"check","type","expected","got","tolerance","pass"
+"PC1 variance (%)","estimate",42.4,42.4069055484814,0.050000001,TRUE
+"PC2 variance (%)","estimate",24.7,24.6940447443176,0.050000001,TRUE
+"Boundary 1","estimate",17.7,17.7113539149088,0.050000001,TRUE
+"Boundary 2","estimate",44.3,44.3417512781127,0.050000001,TRUE
+"Boundary 3","estimate",54.6,54.6418488257208,0.050000001,TRUE
+"Correlation displacement and dysregulation","estimate",0.32,0.315913392717394,0.005000001,TRUE
+"Trajectory n","count",59866,59866,0,TRUE
+"Three boundaries selected, participant bootstrap (%)","estimate",88.9,88.9,0.050000001,TRUE
+"Three boundaries selected, design bootstrap (%)","estimate",92.4,92.4,0.050000001,TRUE
+"Boundary 1 lower limit","interval",16.5,16.4995418881909,0.050000001,TRUE
+"Boundary 1 upper limit","interval",18.3,18.3451362600768,0.050000001,TRUE
+"Boundary 2 lower limit","interval",42.5,42.4577957672098,0.050000001,TRUE
+"Boundary 2 upper limit","interval",45.8,45.7788234656213,0.050000001,TRUE
+"Boundary 3 lower limit","interval",53.9,53.8787456707079,0.050000001,TRUE
+"Boundary 3 upper limit","interval",57,56.9920849787502,0.050000001,TRUE
+"Median ratio 1","estimate",7.89,7.89129065776195,0.005000001,TRUE
+"Median ratio 1 lower","interval",7.35,7.35024386942698,0.010000001,TRUE
+"Median ratio 1 upper","interval",9.86,9.86148354467808,0.010000001,TRUE
+"Median ratio 2","estimate",4.59,4.59363326790161,0.005000001,TRUE
+"Median ratio 2 lower","interval",3,2.99967432805621,0.010000001,TRUE
+"Median ratio 2 upper","interval",5.03,5.03260810090139,0.010000001,TRUE
+"Median ratio 3","estimate",3.64,3.64118259062049,0.005000001,TRUE
+"Median ratio 3 lower","interval",2.85,2.84578697213165,0.010000001,TRUE
+"Median ratio 3 upper","interval",4.18,4.18447594889579,0.010000001,TRUE
+"Median ratio 4","estimate",3.36,3.36275161238622,0.005000001,TRUE
+"Median ratio 4 lower","interval",2.61,2.61472978042277,0.010000001,TRUE
+"Median ratio 4 upper","interval",3.94,3.93702617805949,0.010000001,TRUE
+"Median ratio 5","estimate",1.06,1.06039507754713,0.005000001,TRUE
+"Median ratio 5 lower","interval",0.71,0.708404911502023,0.010000001,TRUE
+"Median ratio 5 upper","interval",1.3,1.29710748132106,0.010000001,TRUE
+"Median ratio 6","estimate",0.81,0.812104829671716,0.005000001,TRUE
+"Median ratio 6 lower","interval",0.58,0.58304225935279,0.010000001,TRUE
+"Median ratio 6 upper","interval",1,0.999999999999999,0.010000001,TRUE
+"Root mean square ratio 1","estimate",7.11,7.11191238240389,0.005000001,TRUE
+"Root mean square ratio 2","estimate",3.13,3.13098757722645,0.005000001,TRUE
+"Root mean square ratio 3","estimate",2.48,2.47951090839245,0.005000001,TRUE
+"Root mean square ratio 4","estimate",3.24,3.24480206507219,0.005000001,TRUE
+"Root mean square ratio 5","estimate",0.72,0.722757649936981,0.005000001,TRUE
+"Root mean square ratio 6","estimate",1,1.00315706384175,0.005000001,TRUE
+"Mortality n","count",48532,48532,0,TRUE
+"Deaths","count",5254,5254,0,TRUE
+"Displacement alone","estimate",1.33,1.33004066386734,0.005000001,TRUE
+"Dysregulation alone","estimate",1.4,1.40134959427874,0.005000001,TRUE
+"Displacement joint","estimate",1.18,1.18023581099041,0.005000001,TRUE
+"Dysregulation joint","estimate",1.33,1.33174327458904,0.005000001,TRUE
+"Folate and vitamin D check 1","estimate",1.18,1.17600725425501,0.005000001,TRUE
+"Folate and vitamin D check 2","estimate",1.08,1.08372251274944,0.005000001,TRUE
+"Folate and vitamin D check 3","estimate",1.09,1.08860880094135,0.005000001,TRUE
+"Folate and vitamin D check 4","estimate",1.2,1.20097660686331,0.005000001,TRUE
+"PhenoAge r displacement","estimate",0.65,0.648643769440245,0.005000001,TRUE
+"PhenoAge r displacement without its markers","estimate",0.46,0.461768235821779,0.005000001,TRUE
+"Displacement without PhenoAge markers, beyond PhenoAge and dysregulation","estimate",1.06,1.06160884257111,0.005000001,TRUE
+"Dysregulation beyond GrimAge2","estimate",1.31,1.3098638877742,0.005000001,TRUE
+"Interaction p","estimate",0.19,0.192070420430707,0.005000001,TRUE
+"Relevant replicated associations, all exposures in the FDR families","count",43,43,0,TRUE
+"Relevant replicated associations reported (cotinine 3 ng/mL sensitivity threshold excluded)","count",41,41,0,TRUE
+"Heavy drinking and dysregulation","estimate",0.24,0.235535288983189,0.005000001,TRUE
+"Heavy drinking, dysregulation (follow up baseline)","estimate",0.236,0.235535288983189,0.000500001,TRUE
+"Heavy drinking without alcohol sensitive markers","estimate",0.117,0.117289163800501,0.000500001,TRUE
+"Associations not robust to leaving one biomarker out (smoking and cotinine with displacement)","count",3,3,0,TRUE
+"Long sleep with displacement carried by the red cell cluster (1 = interval includes 0)","count",1,1,0,TRUE
+"Sensitivity check, not reported: associations meeting the scale rule with the cotinine 3 ng/mL threshold included","count",15,15,0,TRUE
+"Scale check: meeting the rule, reported (cotinine 3 ng/mL threshold excluded)","count",13,13,0,TRUE
+"Obesity and displacement, Early Adolescence","estimate",0.21,0.20660275838773,0.005000001,TRUE
+"Obesity and displacement, Sexual Divergence","estimate",0.27,0.270022206877338,0.005000001,TRUE
+"Obesity and displacement, Sexual Convergence","estimate",0.28,0.276238166375921,0.005000001,TRUE
+"Obesity and displacement, Late Adulthood","estimate",0.28,0.277359821115315,0.005000001,TRUE
+"Obesity, Early Adolescence, girls","estimate",0.25,0.249099234245946,0.005000001,TRUE
+"Obesity, Early Adolescence, boys","estimate",0.18,0.178265417946173,0.005000001,TRUE
+"Obesity, stage interaction p","estimate",0.1,0.0965548922439116,0.005000001,TRUE
+"Youth obesity agreement with NHANES category","estimate",0.9997,0.999698976520169,5.0001e-05,TRUE
+"Young adult sex gap, NHANES (30 to 40)","estimate",9,9.00069433739148,0.005000001,TRUE
+"NHANES natural menopause shift (% of sex gap)","estimate",29,28.9664344865651,0.050000001,TRUE
+"NHANES hysterectomy shift (% of sex gap)","estimate",24.6,24.6282478887383,0.050000001,TRUE
+"Drift 40 to 50, menstruating females","estimate",1.61,1.60577587586589,0.005000001,TRUE
+"Drift 40 to 50, males","estimate",0.41,0.409151686935117,0.005000001,TRUE
+"Hormone therapy, current versus never, direct questions, 1999 to 2012","estimate",-1.01,-1.0073243851347,0.005000001,TRUE
+"Hormone therapy, current versus never, prescriptions, 1999 to 2018","estimate",-0.87,-0.873554862879407,0.005000001,TRUE
+"Hormone therapy, current versus never, prescriptions, natural menopause, adjusted for years since menopause","estimate",-1.19,-1.19129647248203,0.005000001,TRUE
+"Natural menopause and dysregulation","estimate",-0.056,-0.055905151854705,0.000500001,TRUE
+"Natural menopause and sex axis position","estimate",2.61,2.60718022857648,0.005000001,TRUE
+"Years since menopause, per 5 years","estimate",0.12,0.120041279637519,0.005000001,TRUE
+"Years since menopause, Wald p","estimate",0.19,0.186689081002152,0.005000001,TRUE
+"Chronic disease free, Age Gap 65 to 79, females (years)","estimate",-7.2,-7.15666666666667,0.050000001,TRUE
+"Chronic disease free, Age Gap 65 to 79, males (years)","estimate",-9.1,-9.15,0.050000001,TRUE
+"Chronic disease free, displacement 65 to 79, females (SD)","estimate",-0.22,-0.224896281328444,0.005000001,TRUE
+"Chronic disease free, displacement 65 to 79, males (SD)","estimate",-0.24,-0.237263740599098,0.005000001,TRUE
+"Test 1, menstruating minus postmenopausal displacement, 45 to 54","estimate",0.03,0.0262982600291501,0.005000001,TRUE
+"Test 2, females minus males displacement, full definition, average","estimate",-0.01,-0.00871515741925947,0.005000001,TRUE
+"KNHANES participants","count",70599,70599,0,TRUE
+"KNHANES Procrustes r","estimate",0.984,0.983814657475137,0.000500001,TRUE
+"NHANES shared panel boundary 1","estimate",17.7,17.6655156290395,0.050000001,TRUE
+"KNHANES boundary 1","estimate",19,18.995638278111,0.050000001,TRUE
+"NHANES shared panel boundary 2","estimate",43.8,43.7795830474202,0.050000001,TRUE
+"KNHANES boundary 2","estimate",42.6,42.579011460077,0.050000001,TRUE
+"NHANES shared panel boundary 3","estimate",54,53.9999062443528,0.050000001,TRUE
+"KNHANES boundary 3","estimate",56.2,56.2495651642258,0.050000001,TRUE
+"NHANES 12 biomarkers, young adult sex gap","estimate",5.94,5.93917014027105,0.005000001,TRUE
+"NHANES 12 biomarkers, menopause sample","count",7464,7464,0,TRUE
+"NHANES 12 biomarkers, natural menopause shift (% of sex gap)","estimate",25.5,25.529255509339,0.050000001,TRUE
+"NHANES 12 biomarkers, hysterectomy shift (% of sex gap)","estimate",20.9,20.9245149686005,0.050000001,TRUE
+"KNHANES menopause sample","count",11981,11981,0,TRUE
+"KNHANES young adult sex gap","estimate",6.13,6.13417001475948,0.005000001,TRUE
+"KNHANES natural menopause shift (% of sex gap)","estimate",18.4,18.4351230160175,0.050000001,TRUE
+"KNHANES surgical menopause shift (% of sex gap)","estimate",24.9,24.8670699943908,0.050000001,TRUE
+"NHANES minus KNHANES, natural menopause (percentage points)","estimate",7.1,7.09413249332148,0.050000001,TRUE
+"NHANES minus KNHANES, natural menopause, lower limit","interval",-0.7,-0.691561847847542,0.050000001,TRUE
+"NHANES minus KNHANES, natural menopause, upper limit","interval",14.9,14.8798268344905,0.050000001,TRUE
+"NHANES hysterectomy minus KNHANES surgical menopause","estimate",-3.9,-3.94255502579029,0.050000001,TRUE
+"Hysterectomy minus surgical, lower limit","interval",-12.7,-12.6554511881252,0.050000001,TRUE
+"Hysterectomy minus surgical, upper limit","interval",4.8,4.77034113654461,0.050000001,TRUE
+"Harrell's C, covariates","estimate",0.648,0.647847167550819,0.000500001,TRUE
+"Harrell's C, displacement","estimate",0.679,0.678615060738952,0.000500001,TRUE
+"Harrell's C, dysregulation","estimate",0.694,0.69385958939377,0.000500001,TRUE
+"Harrell's C, both","estimate",0.699,0.699033387712426,0.000500001,TRUE
+"54 panel cohort","count",11129,11129,0,TRUE
+"54 panel PC1 variance (%)","estimate",30.37,30.3661422530623,0.005000001,TRUE
+"54 panel PC2 variance (%)","estimate",23.43,23.4311763198174,0.005000001,TRUE
+"54 panel young adult sex gap","estimate",9.07,9.06986278288965,0.005000001,TRUE
+"54 panel, BIC selected breakpoints","count",4,4,0,TRUE
+"54 panel 4 breakpoint fit 1","estimate",17,16.9960800342171,0.050000001,TRUE
+"54 panel 4 breakpoint fit 2","estimate",43.2,43.2053107174857,0.050000001,TRUE
+"54 panel 4 breakpoint fit 3","estimate",55,54.9633223926252,0.050000001,TRUE
+"54 panel 4 breakpoint fit 4","estimate",68,68.0001195884183,0.050000001,TRUE
+"2013 to 2016 screen, replicated, y_age","count",15,15,0,TRUE
+"2013 to 2016 screen, replicated, y_sex","count",4,4,0,TRUE
+"2013 to 2016 screen, replicated, y_dys","count",31,31,0,TRUE
+"2013 to 2016 screen, analytes in the fixed list","count",88,88,0,TRUE
+"Blood PhenoAge acceleration, natural menopause (model 1)","estimate",-0.1,-0.100957513920424,0.005000001,TRUE
+"KDM acceleration, natural menopause (model 1)","estimate",0.21,0.212361110263306,0.005000001,TRUE
+"KDM acceleration, natural menopause, plus sex axis position (model 2)","estimate",0.17,0.168350210583765,0.005000001,TRUE
+"KDM acceleration, natural menopause, plus displacement (model 3)","estimate",0.26,0.258804799383379,0.005000001,TRUE
+"Decomposition total, natural menopause (equals the E2 shift)","estimate",2.61,2.60718022857649,0.005000001,TRUE
+"Groups 1 to 4 share, natural menopause, core panel (%)","estimate",48.5,48.5000134991747,0.050000001,TRUE
+"Red cells and iron share, natural menopause, core panel (%)","estimate",26,26.4535558385919,0.500000001,TRUE
+"Groups 1 to 4 share, natural menopause, NHANES shared panel (%)","estimate",72.6,72.6205740056174,0.050000001,TRUE
+"Groups 1 to 4 share, natural menopause, KNHANES (%)","estimate",81.8,81.8097976044191,0.050000001,TRUE
+"Secondary analysis: shift without electrolytes, natural menopause (% of its gap)","estimate",23.2,23.2207714580511,0.050000001,TRUE
+"Secondary analysis: groups 1 to 4 share without electrolytes, natural menopause (%)","estimate",76.2,76.1700079047269,0.050000001,TRUE
+"Secondary analysis: off plane dysregulation, natural menopause (age and sex reference)","estimate",-0.05,-0.0470368985240933,0.005000001,TRUE
+"Secondary analysis: off plane dysregulation, natural menopause (menstruating reference)","estimate",0.1,0.100374319917719,0.005000001,TRUE
+"Secondary analysis: off plane dysregulation, hysterectomy (menstruating reference)","estimate",0.18,0.182961184277557,0.005000001,TRUE
+"Contrast A, on time but dysregulated (HR)","estimate",1.7,1.69784743014364,0.005000001,TRUE
+"Contrast B, displaced but regulated (HR)","estimate",1.41,1.4142220472978,0.005000001,TRUE
+"Contrast C, high on both (HR)","estimate",3.17,3.17358597966747,0.005000001,TRUE
+"C versus A (HR)","estimate",1.87,1.86918207332621,0.005000001,TRUE
+"C versus B (HR)","estimate",2.24,2.24405070316317,0.005000001,TRUE
+"Dysregulation, highest versus lowest fifth (HR)","estimate",2.83,2.82827158774092,0.005000001,TRUE
+"Displacement, highest versus lowest fifth (HR)","estimate",1.9,1.90221229659112,0.005000001,TRUE
+"Exposures relevant to either component","count",26,26,0,TRUE
+"Exposures relevant to one component only","count",13,13,0,TRUE
+"Exposures relevant to displacement only","count",4,4,0,TRUE
+"Exposures relevant to dysregulation only","count",9,9,0,TRUE
+"Exposures relevant to both components","count",13,13,0,TRUE
+"Secondary analysis: smallest sex and age cell (uniform subsample size per cell)","count",172,172,0,TRUE
+"Secondary analysis: uniform subsamples, three selected, weighted (%)","estimate",90,90,0.050000001,TRUE
+"Secondary analysis: uniform subsamples, three selected, unweighted (%)","estimate",54,54,0.050000001,TRUE
+"Secondary analysis: uniform subsamples, weighted, median boundary 1","estimate",17.7,17.7282990388764,0.050000001,TRUE
+"Secondary analysis: uniform subsamples, weighted, median boundary 2","estimate",44.2,44.15579249652,0.050000001,TRUE
+"Secondary analysis: uniform subsamples, weighted, median boundary 3","estimate",54.7,54.7380617836933,0.050000001,TRUE
+"Secondary analysis: null permutations, three selected (%)","estimate",2.5,2.5,0.050000001,TRUE
+"Secondary analysis: null permutations, one breakpoint selected (%)","estimate",93.5,93.5,0.050000001,TRUE
+"Secondary analysis: null permutations, straight line selected when included (%)","estimate",93,93,0.050000001,TRUE
+"Secondary analysis: null distance, median lag 1 autocorrelation across ages","estimate",0,0.0023933741598596,0.005000001,TRUE
+"Secondary analysis: ages with mean displacement beyond 0.1 SD, analysis set","count",16,16,0,TRUE
+"Secondary analysis: edge ages (12 to 14, 77 to 79) beyond 0.1 SD, analysis set","count",2,2,0,TRUE
+"Secondary analysis: participants, females aged 19 (analysis set)","count",849,849,0,TRUE
+"Secondary analysis: participants, females aged 20 (analysis set)","count",442,442,0,TRUE
+"Secondary analysis: footprints remaining larger, pooled reproduction (of 15)","count",13,13,0,TRUE
+"Secondary analysis: footprints increasing with age, males (of 15)","count",15,15,0,TRUE
+"Secondary analysis: footprints remaining larger, males (of 15)","count",10,10,0,TRUE
+"Secondary analysis: footprints increasing with age, females (of 15)","count",14,14,0,TRUE
+"Secondary analysis: footprints remaining larger, females (of 15)","count",6,6,0,TRUE
+"Secondary analysis: footprints remaining larger, females adjusted for menopausal status (of 15)","count",7,7,0,TRUE
+"Secondary analysis: stage pattern differs by sex, p below 0.05 (of 15)","count",2,2,0,TRUE
+"Secondary analysis: accumulation rule met (of 15)","count",15,15,0,TRUE

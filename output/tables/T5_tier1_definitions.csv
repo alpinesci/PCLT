@@ -1,0 +1,18 @@
+"exposure","definition","cycles","n"
+"t1_cot_active","Serum cotinine 10 ng/mL or more","99,01,03,05,07,09,11,13,15,17",59684
+"t1_cot_active3","Serum cotinine 3 ng/mL or more (sensitivity threshold)","99,01,03,05,07,09,11,13,15,17",59684
+"t1_smoke_current","Current smoking (18+)","99,01,03,05,07,09,11,13,15,17",45757
+"t1_cannabis_month","Cannabis in the past month","05,07,09,11,13,15,17",22039
+"t1_heavy_drink","Heavy drinking (18+), versus everyone else","99,01,03,05,07,09,11,13,15,17",42431
+"t1_inactive","Physical inactivity (below 150 MET minutes a week as moderate equivalents; 420 below 18)","07,09,11,13,15,17",34456
+"t1_sleep_short","Sleep below 6 hours","05,07,09,11,13,15,17",35168
+"t1_sleep_long","Sleep above 9 hours","05,07,09,11,13,15,17",32199
+"t1_obesity","Obesity (BMI 30 or more, 20+)","99,01,03,05,07,09,11,13,15,17",44408
+"t1_phq_sd","PHQ-9 score per SD","05,07,09,11,13,15,17",31929
+"t1_phq10","PHQ-9 10 or more","05,07,09,11,13,15,17",31929
+"t1_low_income","Lower income (poverty income ratio, per SD, reversed)","99,01,03,05,07,09,11,13,15,17",54875
+"t1_low_edu","Less than high school (20+)","99,01,03,05,07,09,11,13,15,17",44990
+"t1_food_insecure","Low or very low household food security","03,05,07,09,11,13,15,17",46582
+"t1_uninsured","No health insurance","99,01,03,05,07,09,11,13,15,17",59555
+"s_heavy_vs_current","Heavy drinking versus other current drinkers (sensitivity)","99,01,03,05,07,09,11,13,15,17",28670
+"s_heavy_vs_abstainer","Heavy drinking versus lifetime abstainers (sensitivity)","99,01,03,05,07,09,11,13,15,17",9066

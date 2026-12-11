@@ -1,0 +1,7 @@
+"group","n","age_mean","age_sd","female_pct","nh_white_pct","nh_black_pct","hispanic_pct","college_pct_20plus","bmi_mean","chronic_disease_pct","deaths_18_79"
+"Mortality sample (18 to 79, linkage eligible)",48532,44.5,16.2,51.3,67.6,10.9,14.4,59.4,28.7,35.3,5254
+"Methylation sample (50 to 79)",2174,61.4,8.4,51.5,66,12.3,15.8,45,28.9,59.3,1018
+"Chronic disease free",42224,35,15.4,48.9,63.1,11.7,17.5,61.5,27.1,0,1445
+"Not obese",39350,39.9,18,49.9,67.6,9.7,14.4,61.1,24.4,26,3087
+"Never smokers (18+)",25122,43.6,15.8,57.6,62.9,12,16.7,66,28.9,30,1856
+"Not depressed (PHQ-9 below 5)",23991,45.4,16.4,48,67.9,10.4,14.2,64.4,28.7,33.4,1542
